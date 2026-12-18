@@ -1,0 +1,20 @@
+name: Build d2tzlevel x86
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+      - name: Build
+        run: cl /nologo /LD /O2 /MT /EHa d2tzlevel.cpp /Fe:d2tzlevel.dll user32.lib kernel32.lib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d2tzlevel
+          path: |
+            d2tzlevel.dll
+            d2tzlevel.ini
